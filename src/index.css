@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: #0D0A14;
+  color: #F3F0FF;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1A1425; }
+::-webkit-scrollbar-thumb { background: #3D2F5A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A855F7; }
+
+@layer components {
+  .card { @apply bg-surface border border-border rounded-2xl; }
+  .card2 { @apply bg-surface2 border border-border rounded-xl; }
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold; }
+  .btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-all duration-150 cursor-pointer; }
+  .btn-primary { @apply btn bg-tint text-white hover:bg-accent active:scale-95; }
+  .btn-ghost { @apply btn bg-surface2 text-fg border border-border hover:border-tint hover:text-tint active:scale-95; }
+  .section-title { @apply text-xs font-bold uppercase tracking-widest text-tint mb-3; }
+  .stat-label { @apply text-xs text-muted font-medium; }
+  .stat-value { @apply text-lg font-bold text-fg; }
+  .mono { @apply font-mono; }
+}
+
+.gauge-glow { filter: drop-shadow(0 0 8px #A855F7AA); }
+
+@keyframes fillBar { from { width: 0%; } to { width: var(--fill-width, 0%); } }
+.fill-bar-animated { animation: fillBar 1.2s ease-out forwards; }
+
+@keyframes chargePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+.charge-pulse { animation: chargePulse 1.4s ease-in-out infinite; }
+
+.recharts-tooltip-wrapper { outline: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+::selection { background: #A855F733; color: #F3F0FF; }
